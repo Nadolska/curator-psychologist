@@ -38,7 +38,15 @@ function redisStore(url: string, token: string): Store {
       return (await r.hget<string>(key, field)) ?? null;
     },
     async hgetall(key) {
-      return ((await r.hgetall<Record<string, string>>(key)) ?? {}) as Record<string, string>;
+      // Без автодесеріалізації Upstash повертає HGETALL як плоский масив [field, value, ...].
+      const raw = (await r.hgetall(key)) as unknown;
+      if (!raw) return {};
+      if (Array.isArray(raw)) {
+        const out: Record<string, string> = {};
+        for (let i = 0; i + 1 < raw.length; i += 2) out[String(raw[i])] = String(raw[i + 1]);
+        return out;
+      }
+      return raw as Record<string, string>;
     },
     async hdel(key, field) {
       await r.hdel(key, field);
