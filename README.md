@@ -11,7 +11,7 @@
 - Будь-який запис або весь акаунт можна видалити назавжди.
 
 ## Стек
-Next.js 15 (App Router) · Upstash Redis · Claude API (`claude-opus-5-5`). Без ключа API фрази беруться з вбудованої бібліотеки.
+Next.js 15 (App Router) · Upstash Redis · Claude Haiku 5.5 через **Vercel AI Gateway** (авторизація OIDC-токеном проєкту, ключ не потрібен). Якщо безкоштовні кредити Gateway закінчились або сталась помилка, фраза береться з вбудованої бібліотеки. Якщо задати `ANTHROPIC_API_KEY`, запити підуть напряму в Claude API.
 
 ## Деплой на Vercel
 1. Запуште репозиторій на GitHub і імпортуйте його у Vercel (**Add New → Project**).
@@ -19,7 +19,7 @@ Next.js 15 (App Router) · Upstash Redis · Claude API (`claude-opus-5-5`). Бе
 3. **Settings → Environment Variables:**
    - `SESSION_SECRET`: `openssl rand -base64 32`
    - `ENCRYPTION_KEY`: `openssl rand -base64 32` (⚠️ не змінюйте після запуску, бо старі записи перестануть розшифровуватись)
-   - `ANTHROPIC_API_KEY`: ключ з console.anthropic.com
+   - (необов'язково) `ANTHROPIC_API_KEY`: ключ з platform.claude.com. Без нього використовується AI Gateway.
 4. Redeploy.
 
 ## Локально

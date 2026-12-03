@@ -196,7 +196,7 @@ export default function Journal({ user, initialEntries, categories, styles }: Pr
         <span aria-hidden>🔒</span>
         <span>
           Записи бачиш лише ти. Текст зберігається зашифрованим.{" "}
-          {shareWithAi ? "Для генерації фрази текст передається в Claude API (Anthropic) і не публікується." : ""}{" "}
+          {shareWithAi ? "Для генерації фрази текст передається моделі Claude (Anthropic) через Vercel AI Gateway і ніде не публікується." : ""}{" "}
           <button className="ghost danger small" onClick={deleteAccount} style={{ padding: 0 }}>
             Видалити акаунт
           </button>
