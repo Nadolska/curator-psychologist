@@ -33,6 +33,7 @@ export async function POST(req: Request) {
       style: concrete,
       category,
       text: b.shareWithAi === false ? null : text,
+      avoid: (await listEntries(user.id)).slice(0, 40).map((e) => e.wisdom),
     });
     const entry = await saveEntry(user.id, { text, category, style: concrete, wisdom });
     console.log(`[entries] created source=${source} ms=${Date.now() - t0}`);

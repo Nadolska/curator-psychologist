@@ -1,4 +1,4 @@
-import { STYLES, deleteEntry, getEntry, saveEntry, type Style } from "@/lib/entries";
+import { STYLES, deleteEntry, getEntry, listEntries, saveEntry, type Style } from "@/lib/entries";
 import { wisdomRateLimit } from "@/lib/guard";
 import { body, handle, json } from "@/lib/http";
 import { currentUser } from "@/lib/users";
@@ -32,6 +32,7 @@ export async function POST(req: Request, ctx: Ctx) {
       style,
       category: entry.category,
       text: b.shareWithAi === false ? null : entry.text,
+      avoid: [entry.wisdom, ...(await listEntries(user.id)).slice(0, 40).map((e) => e.wisdom)],
     });
     const updated = await saveEntry(user.id, { ...entry, style, wisdom });
     return json({ entry: updated, source });
