@@ -9,18 +9,18 @@ export const PERSONAS: Record<
   { name: string; role: string; tagline: string; thinking: string; says: string }
 > = {
   myra: {
-    name: "Одарка",
+    name: "Параска",
     role: "психологиня",
     tagline: "Слухаю без осуду, відповідаю з гумором. Сідай зручніше — я вся увага 😌",
-    thinking: "Одарка уважно слухає…",
-    says: "Одарка каже",
+    thinking: "Параска уважно слухає…",
+    says: "Параска каже",
   },
   max: {
-    name: "Харитон",
+    name: "Мефодій",
     role: "психолог",
     tagline: "Розкажи все. Я вмію слухати й зовсім не вмію осуджувати 😏",
-    thinking: "Харитон задумливо поправляє светр…",
-    says: "Харитон каже",
+    thinking: "Мефодій задумливо поправляє светр…",
+    says: "Мефодій каже",
   },
 };
 
@@ -49,7 +49,7 @@ export function Avatar({ id, size = 64 }: { id: PersonaId; size?: number }) {
 
 function Myra({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Одарка, психологиня" className="avatar">
+    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Параска, психологиня" className="avatar">
       <defs>
         <linearGradient id="myra-bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ff7eb3" />
@@ -105,7 +105,7 @@ function Myra({ size }: { size: number }) {
 
 function Max({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Харитон, психолог" className="avatar">
+    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Мефодій, психолог" className="avatar">
       <defs>
         <linearGradient id="max-bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#22d3ee" />
