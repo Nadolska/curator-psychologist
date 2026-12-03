@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Category, Entry, Style } from "@/lib/entries";
 import type { User } from "@/lib/users";
+import { Avatar, PERSONAS, PersonaPicker, usePersona } from "../Persona";
 
 type Props = {
   user: User;
@@ -49,6 +50,8 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
   const [fresh, setFresh] = useState<Entry | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [persona, setPersona] = usePersona();
+  const P = PERSONAS[persona];
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -101,12 +104,15 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
 
   return (
     <main className="wrap stack">
-      <div className="row spread">
-        <div>
+      <div className="row spread topbar">
+        <div className="row" style={{ gap: 12 }}>
+          <Avatar id={persona} size={44} />
+          <div>
           <div className="muted small">Привіт,</div>
           <div className="row">
             <b>{user.nickname}</b>
             <span className="badge">{user.kind === "anon" ? "анонім" : "профіль"}</span>
+          </div>
           </div>
         </div>
         <button className="ghost" onClick={logout}>
@@ -115,7 +121,17 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
       </div>
 
       <form className="card stack" onSubmit={submit}>
-        <h2>Що сталося?</h2>
+        <div className="row" style={{ gap: 12, alignItems: "flex-start" }}>
+          <Avatar id={persona} size={52} />
+          <div className="bubble">
+            <b>{P.name}:</b> Що сталося? Розкажи — {persona === "myra" ? "я вся увага" : "я уважно слухаю"}, і ніхто, крім тебе, цього не
+            побачить.
+          </div>
+        </div>
+        <details className="switch">
+          <summary>Змінити психолога</summary>
+          <PersonaPicker value={persona} onChange={setPersona} />
+        </details>
         <div className="row" role="group" aria-label="Тема">
           {(Object.keys(categories) as Category[]).map((c) => (
             <button type="button" key={c} className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>
@@ -154,7 +170,7 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
         <div className="row spread">
           <span className="muted small">{text.length}/4000</span>
           <button className="primary" disabled={busy === "new" || text.trim().length < 5}>
-            {busy === "new" ? "Оракул медитує…" : "Віддати проблему → отримати мудрість"}
+            {busy === "new" ? P.thinking : "Віддати проблему → отримати мудрість"}
           </button>
         </div>
         {error && <p className="error">{error}</p>}
@@ -162,10 +178,15 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
 
       {fresh && (
         <div className="card stack wisdom-hero" aria-live="polite">
-          <div className="muted small">
-            {STYLE_ICON[fresh.style]} {styles[fresh.style]} каже:
+          <div className="row" style={{ gap: 12, alignItems: "flex-start" }}>
+            <Avatar id={persona} size={56} />
+            <div style={{ flex: 1 }}>
+              <div className="muted small">
+                {P.says} у стилі «{STYLE_ICON[fresh.style]} {styles[fresh.style]}»:
+              </div>
+              <div className="wisdom">{fresh.wisdom}</div>
+            </div>
           </div>
-          <div className="wisdom">{fresh.wisdom}</div>
           <div className="row">
             <button disabled={busy === fresh.id} onClick={() => again(fresh)}>
               {busy === fresh.id ? "…" : "🎲 Ще одну"}

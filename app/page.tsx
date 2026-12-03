@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/users";
 import AuthPanel from "./AuthPanel";
+import Hero from "./Hero";
 
 export const dynamic = "force-dynamic";
 
@@ -8,13 +9,8 @@ export default async function Home() {
   if (await currentUser()) redirect("/journal");
   return (
     <main className="wrap stack">
-      <div>
-        <h1>🛋️ Кураторська кушетка</h1>
-        <p className="muted">
-          Тут можна виговоритись про проблемного студента, непорозуміння з командою чи просто важкий тиждень.
-          Віддаєш проблему — отримуєш мудрість. Від Йоди, з пабліка або від бабусі.
-        </p>
-      </div>
+      <div className="brand">🛋️ Кураторська кушетка</div>
+      <Hero />
       <AuthPanel />
       <div className="privacy">
         <span aria-hidden>🔒</span>
