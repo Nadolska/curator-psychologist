@@ -13,7 +13,7 @@ type Props = {
   aiEnabled: boolean;
 };
 
-const STYLE_ICON: Record<Style, string> = { yoda: "🟢", vk: "🐺", folk: "🌾", random: "🎲" };
+const STYLE_ICON: Record<Style, string> = { yoda: "🟢", vk: "🐺", folk: "🌾", cat: "🐈", granny: "👵", bot: "🤖", random: "🎲" };
 
 async function api(url: string, method: string, data?: object) {
   const ctrl = new AbortController();
@@ -129,6 +129,12 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
           maxLength={4000}
           placeholder="Виговорись. Тут ніхто не осудить і ніхто, крім тебе, не прочитає."
         />
+        {category === "personal" && (
+          <p className="muted small">
+            💛 Особисте бачиш лише ти. Якщо зовсім важко — поговори з близькими або подзвони на безкоштовну лінію
+            підтримки 7333 (Lifeline Ukraine).
+          </p>
+        )}
         <div>
           <label>Хто відповість</label>
           <div className="row" role="group" aria-label="Стиль мудрості">

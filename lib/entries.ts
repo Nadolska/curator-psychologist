@@ -6,6 +6,7 @@ export const CATEGORIES = {
   team: "Непорозуміння з командою",
   workload: "Завал і вигорання",
   communication: "Складна комунікація",
+  personal: "Щось особисте",
   other: "Щось інше",
 } as const;
 
@@ -13,6 +14,9 @@ export const STYLES = {
   yoda: "Майстер Йода",
   vk: "Цитатки з пабліків",
   folk: "Народна мудрість",
+  cat: "Котик-терапевт",
+  granny: "Бабуся з під'їзду",
+  bot: "Корпоративний бот-оптиміст",
   random: "Здивуй мене",
 } as const;
 
