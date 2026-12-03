@@ -170,7 +170,7 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
         <div className="row spread">
           <span className="muted small">{text.length}/4000</span>
           <button className="primary" disabled={busy === "new" || text.trim().length < 5}>
-            {busy === "new" ? P.thinking : "Віддати проблему → отримати мудрість"}
+            {busy === "new" ? P.thinking : "Віддати біду → отримати пророцтво 🔮"}
           </button>
         </div>
         {error && <p className="error">{error}</p>}
@@ -203,8 +203,8 @@ export default function Journal({ user, initialEntries, categories, styles, aiEn
       )}
 
       <hr />
-      <h2>Мій щоденник {entries.length > 0 && <span className="muted">· {entries.length}</span>}</h2>
-      {entries.length === 0 && <p className="muted">Поки порожньо. І це теж добре 🌿</p>}
+      <h2>Книга таємниць {entries.length > 0 && <span className="muted">· {entries.length}</span>}</h2>
+      {entries.length === 0 && <p className="muted">Сторінки ще порожні. І це теж добрий знак 🕯️</p>}
       {entries.map((e) => (
         <article key={e.id} className="card">
           <div className="row spread small muted">

@@ -10,16 +10,16 @@ export const PERSONAS: Record<
 > = {
   myra: {
     name: "Параска",
-    role: "психологиня",
-    tagline: "Слухаю без осуду, відповідаю з гумором. Сідай зручніше — я вся увага 😌",
-    thinking: "Параска уважно слухає…",
+    role: "психологиня з Темного лісу",
+    tagline: "Слухаю без осуду при світлі свічок. Сідай ближче — я вся увага 🕯️",
+    thinking: "Параска зазирає в кришталеву кулю…",
     says: "Параска каже",
   },
   max: {
     name: "Мефодій",
-    role: "психолог",
-    tagline: "Розкажи все. Я вмію слухати й зовсім не вмію осуджувати 😏",
-    thinking: "Мефодій задумливо поправляє светр…",
+    role: "психолог із вежі",
+    tagline: "Розкажи все. Таємниці я бережу надійніше за древній склеп 😏",
+    thinking: "Мефодій гортає древній фоліант…",
     says: "Мефодій каже",
   },
 };
@@ -52,8 +52,8 @@ function Myra({ size }: { size: number }) {
     <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Параска, психологиня" className="avatar">
       <defs>
         <linearGradient id="myra-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff7eb3" />
-          <stop offset="1" stopColor="#8b5cf6" />
+          <stop offset="0" stopColor="#7a1020" />
+          <stop offset="1" stopColor="#1a0a12" />
         </linearGradient>
         <clipPath id="myra-clip">
           <circle cx="60" cy="60" r="60" />
@@ -108,8 +108,8 @@ function Max({ size }: { size: number }) {
     <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Мефодій, психолог" className="avatar">
       <defs>
         <linearGradient id="max-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#22d3ee" />
-          <stop offset="1" stopColor="#6366f1" />
+          <stop offset="0" stopColor="#1f3d3a" />
+          <stop offset="1" stopColor="#0b0f14" />
         </linearGradient>
         <clipPath id="max-clip">
           <circle cx="60" cy="60" r="60" />

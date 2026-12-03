@@ -9,7 +9,7 @@ export default async function Home() {
   if (await currentUser()) redirect("/journal");
   return (
     <main className="wrap stack">
-      <div className="brand">🛋️ Кураторська кушетка</div>
+      <div className="brand">🕯️ Кураторська кушетка</div>
       <Hero />
       <AuthPanel />
       <div className="privacy">
