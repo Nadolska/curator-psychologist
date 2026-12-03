@@ -52,7 +52,7 @@ const NICK_RE = /^[\p{L}\p{N}_.\- ]{3,32}$/u;
 export async function registerProfile(nickname: string, password: string): Promise<User> {
   nickname = nickname.trim();
   if (!NICK_RE.test(nickname)) throw new UserError("Нікнейм: 3–32 символи (літери, цифри, пробіл, _ . -)");
-  if (password.length < 8) throw new UserError("Пароль має бути щонайменше 8 символів");
+  if (password.length < 1) throw new UserError("Придумай пароль — хоч би й 1234");
   const id = randomId();
   const claimed = await db().set(`login:${nickname.toLowerCase()}`, id, { nx: true });
   if (!claimed) throw new UserError("Такий нікнейм уже зайнятий");
