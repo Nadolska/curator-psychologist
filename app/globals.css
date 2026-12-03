@@ -1,0 +1,125 @@
+:root {
+  --bg: #f6f1ea;
+  --card: #fffdf9;
+  --ink: #2b2622;
+  --muted: #7a6f66;
+  --line: #e7ddd1;
+  --accent: #5b7f6a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5efe8;
+  --warm: #c9814f;
+  --danger: #b5483b;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.05), 0 8px 24px rgba(60, 40, 20, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a18;
+    --card: #262320;
+    --ink: #efe8df;
+    --muted: #a59a8f;
+    --line: #3a3530;
+    --accent: #86b39a;
+    --accent-ink: #13201a;
+    --accent-soft: #2c3a32;
+    --warm: #e0a173;
+    --danger: #e07b6e;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.stack > * + * { margin-top: 16px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+}
+input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+textarea { min-height: 150px; resize: vertical; }
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 10px 16px;
+  transition: background 0.15s, transform 0.05s;
+}
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.6; cursor: progress; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; border-color: transparent; color: var(--muted); padding: 6px 10px; }
+button.ghost:hover { color: var(--ink); }
+button.danger { color: var(--danger); }
+.chip { border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+.tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 14px; border: 1px solid var(--line); }
+.tabs button { flex: 1; border: none; background: transparent; padding: 9px 8px; font-size: 15px; }
+.tabs button[aria-selected="true"] { background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
+.error { color: var(--danger); font-size: 14px; }
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.wisdom {
+  position: relative;
+  border-left: 4px solid var(--warm);
+  padding: 4px 0 4px 16px;
+  font-size: 19px;
+  line-height: 1.5;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+}
+.wisdom-hero { animation: rise 0.5s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.keybox {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--bg);
+  border: 1px dashed var(--warm);
+  border-radius: 12px;
+  padding: 12px;
+  word-break: break-all;
+  font-size: 15px;
+}
+.privacy { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--muted); }
+.check input { margin-top: 4px; }
+details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.entry-text { white-space: pre-wrap; font-size: 15px; color: var(--muted); margin-top: 8px; }
+hr { border: none; border-top: 1px solid var(--line); margin: 24px 0; }
+@media (max-width: 520px) {
+  h1 { font-size: 25px; }
+  .wrap { padding-top: 20px; }
+  .wisdom { font-size: 17px; }
+}
