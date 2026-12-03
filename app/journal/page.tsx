@@ -9,5 +9,8 @@ export default async function JournalPage() {
   const user = await currentUser();
   if (!user) redirect("/");
   const entries = await listEntries(user.id);
-  return <Journal user={user} initialEntries={entries} categories={CATEGORIES} styles={STYLES} />;
+  const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY || process.env.AI_GATEWAY_API_KEY);
+  return (
+    <Journal user={user} initialEntries={entries} categories={CATEGORIES} styles={STYLES} aiEnabled={aiEnabled} />
+  );
 }

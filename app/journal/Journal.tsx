@@ -10,16 +10,27 @@ type Props = {
   initialEntries: Entry[];
   categories: Record<Category, string>;
   styles: Record<Style, string>;
+  aiEnabled: boolean;
 };
 
 const STYLE_ICON: Record<Style, string> = { yoda: "🟢", vk: "🐺", folk: "🌾", random: "🎲" };
 
 async function api(url: string, method: string, data?: object) {
-  const res = await fetch(url, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: data ? JSON.stringify(data) : undefined,
-  });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30_000);
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: data ? JSON.stringify(data) : undefined,
+      signal: ctrl.signal,
+    });
+  } catch {
+    throw new Error("Сервер не відповів. Перевір інтернет і спробуй ще раз.");
+  } finally {
+    clearTimeout(timer);
+  }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error ?? "Помилка");
   return json;
@@ -28,7 +39,7 @@ async function api(url: string, method: string, data?: object) {
 const fmt = (t: number) =>
   new Date(t).toLocaleString("uk-UA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
-export default function Journal({ user, initialEntries, categories, styles }: Props) {
+export default function Journal({ user, initialEntries, categories, styles, aiEnabled }: Props) {
   const router = useRouter();
   const [entries, setEntries] = useState(initialEntries);
   const [category, setCategory] = useState<Category>("student");
@@ -128,10 +139,12 @@ export default function Journal({ user, initialEntries, categories, styles }: Pr
             ))}
           </div>
         </div>
-        <label className="check">
-          <input type="checkbox" checked={!shareWithAi} onChange={(e) => setShareWithAi(!e.target.checked)} />
-          <span>Не показувати текст ШІ — мудрість буде лише за темою, без деталей</span>
-        </label>
+        {aiEnabled && (
+          <label className="check">
+            <input type="checkbox" checked={!shareWithAi} onChange={(e) => setShareWithAi(!e.target.checked)} />
+            <span>Не показувати текст ШІ — мудрість буде лише за темою, без деталей</span>
+          </label>
+        )}
         <div className="row spread">
           <span className="muted small">{text.length}/4000</span>
           <button className="primary" disabled={busy === "new" || text.trim().length < 5}>
@@ -196,7 +209,9 @@ export default function Journal({ user, initialEntries, categories, styles }: Pr
         <span aria-hidden>🔒</span>
         <span>
           Записи бачиш лише ти. Текст зберігається зашифрованим.{" "}
-          {shareWithAi ? "Для генерації фрази текст передається моделі Claude (Anthropic) через Vercel AI Gateway і ніде не публікується." : ""}{" "}
+          {aiEnabled && shareWithAi
+            ? "Для генерації фрази текст передається моделі Claude (Anthropic) і ніде не публікується."
+            : "Текст нікуди не передається — мудрість підбирається з нашої колекції."}{" "}
           <button className="ghost danger small" onClick={deleteAccount} style={{ padding: 0 }}>
             Видалити акаунт
           </button>

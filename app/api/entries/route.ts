@@ -26,6 +26,7 @@ export async function POST(req: Request) {
     if (text.length < 5) throw new UserError("Розкажи трохи детальніше 🙂");
     if (text.length > 4000) throw new UserError("Задовго: до 4000 символів");
 
+    const t0 = Date.now();
     await wisdomRateLimit(user);
     const concrete = resolveStyle(style);
     const { wisdom, source } = await generateWisdom({
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
       text: b.shareWithAi === false ? null : text,
     });
     const entry = await saveEntry(user.id, { text, category, style: concrete, wisdom });
+    console.log(`[entries] created source=${source} ms=${Date.now() - t0}`);
     return json({ entry, source });
   });
 }
